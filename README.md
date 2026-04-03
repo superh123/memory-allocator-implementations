@@ -21,6 +21,7 @@ To help reduce external fragmentation, what we do is merge the unused blocks tog
 All metadata, which includes block size and allocation status is piacked into 8B in the HEADER and FOOTER
 
 **Allocation bit**: stored in MSB (of 64 bits), indicates if block is in use or not
+
 **Block size**: stored within bits 0 to 62
 
 ## Traversal
@@ -44,13 +45,13 @@ Importantly, current is always aligned to the requirements of a type passed in b
 The only way to move current back is resetting the allocator, effectively setting it to the start
 pointer again. 
 
-# Build & Run
+## Build & Run
 ```c
   make testB-500  # Compiles the program with BUFFER_SIZE=500 and runs the bump allocator
   make testF-500  # Compiles the program with BUFFER_SIZE=500 and runs the free list allocator
 ```
 
-# Clean object files (to test with new buffer size)
+## Clean object files (to test with new buffer size)
 ```c
   make clean bump # Seperate command to clean bumpAllocator.o
   make clean test # Seperate command to clean freeListAllocator.o
